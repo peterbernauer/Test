@@ -4,7 +4,7 @@ This file provides guidance to AI assistants (Claude and others) working in this
 
 ## Repository Overview
 
-This is a new, empty repository. As the project grows, update this file to reflect the actual codebase structure, conventions, and workflows.
+A simple command-line to-do list written in Python (3.10+, standard library only). Tasks are stored in a JSON file (`todo.json` by default).
 
 **Repository**: peterbernauer/Test
 **Remote**: Configured at `http://local_proxy@127.0.0.1:60135/git/peterbernauer/Test`
@@ -76,9 +76,11 @@ If the push fails due to network errors, retry up to 4 times with exponential ba
 
 ## Testing
 
-> Update this section once a test framework is established.
+Tests use the standard-library `unittest` module:
 
-When a test suite exists:
+```bash
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
 
 - Run tests before and after changes to confirm nothing regresses.
 - Do not mark a task complete if tests are failing.
@@ -88,16 +90,25 @@ When a test suite exists:
 
 ## Project Structure
 
-> This section will be populated as the project develops.
-
-Once source files are added, document the layout here:
-
 ```
 <project-root>/
-├── src/          # Source code
-├── tests/        # Test files
-└── CLAUDE.md     # This file
+├── src/todo/
+│   ├── store.py      # TodoStore: load/save/add/complete/remove tasks (JSON)
+│   └── cli.py        # argparse CLI: add, list, done, remove
+├── tests/
+│   └── test_store.py # unittest tests for TodoStore
+├── pyproject.toml    # Package metadata, `todo` console script
+└── CLAUDE.md         # This file
 ```
+
+### Running
+
+```bash
+PYTHONPATH=src python3 -m todo.cli add "Neue Aufgabe"
+PYTHONPATH=src python3 -m todo.cli list
+```
+
+Or install it (`pip install -e .`) and use the `todo` command. User-facing messages are in German.
 
 ---
 
